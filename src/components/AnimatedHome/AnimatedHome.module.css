@@ -1,0 +1,159 @@
+/* Animated Home Scroll Animation */
+@keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+  
+  .animateScroll {
+    animation: scroll 40s linear infinite;
+    animation-delay: 1s; /* 1 second delay */
+    animation-fill-mode: both;
+  }
+  
+  .animateScroll:hover {
+    animation-play-state: paused;
+  }
+  
+  .logoContainer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: white; /* Same as section background */
+    border-radius: 0; /* Remove border radius for seamless look */
+    transition: all 0.3s ease;
+    border: none; /* Remove any borders */
+  }
+  
+  .logoContainer:hover {
+    background: white; /* Keep same background on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+  }
+  
+  .logoImage {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    filter: grayscale(20%); /* Less grayscale for better visibility */
+    border-radius: 0; /* Remove border radius */
+    background: transparent; /* Transparent background */
+  }
+  
+  .logoImage:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.02); /* Smaller scale for subtle effect */
+  }
+  
+  /* Mobile responsive spacing */
+  .scrollContainer {
+    display: flex;
+    gap: 1rem;
+    background: white; /* Match section background */
+  }
+  
+  /* Small mobile */
+  @media (max-width: 480px) {
+    .scrollContainer {
+      gap: 0.75rem;
+    }
+  
+    .animateScroll {
+      animation: scroll 35s linear infinite;
+      animation-delay: 1s;
+      animation-fill-mode: both;
+    }
+  
+    .logoContainer {
+      padding: 0.25rem;
+      background: white;
+    }
+  }
+  
+  /* Tablet spacing */
+  @media (min-width: 640px) {
+    .scrollContainer {
+      gap: 1.5rem;
+    }
+  
+    .animateScroll {
+      animation: scroll 42s linear infinite;
+      animation-delay: 1s;
+      animation-fill-mode: both;
+    }
+  }
+  
+  /* Medium screens */
+  @media (min-width: 768px) {
+    .scrollContainer {
+      gap: 2rem;
+    }
+  }
+  
+  /* Large screens */
+  @media (min-width: 1024px) {
+    .scrollContainer {
+      gap: 2.5rem;
+    }
+  
+    .animateScroll {
+      animation: scroll 45s linear infinite;
+      animation-delay: 1s;
+      animation-fill-mode: both;
+    }
+  }
+  
+  /* Extra large screens */
+  @media (min-width: 1280px) {
+    .scrollContainer {
+      gap: 3rem;
+    }
+  
+    .animateScroll {
+      animation: scroll 50s linear infinite;
+      animation-delay: 1s;
+      animation-fill-mode: both;
+    }
+  }
+  
+  /* Smooth scrolling for better performance */
+  @media (prefers-reduced-motion: no-preference) {
+    .animateScroll {
+      animation-duration: 40s;
+      animation-delay: 1s;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .animateScroll {
+      animation: none;
+    }
+  
+    .scrollContainer {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+  
+  /* Better visibility and performance */
+  .logoContainer {
+    will-change: transform;
+  }
+  
+  .logoImage {
+    will-change: transform, filter;
+  }
+  
+  /* Initial state before animation starts */
+  .animateScroll {
+    transform: translateX(0);
+  }
+  

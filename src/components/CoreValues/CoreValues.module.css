@@ -1,0 +1,264 @@
+/* Clean Value Card Animation - No background */
+.valueCard {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    animation: cardSlideIn 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    background: transparent; /* No background */
+    position: relative;
+    overflow: visible; /* Allow icon animations to show */
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none; /* No border */
+    box-shadow: none; /* No shadow */
+  }
+  
+  .valueCard:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: transparent; /* Keep transparent on hover */
+  }
+  
+  /* Simple Icon Container - No wrapper styling */
+  .iconContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5) rotate(-180deg);
+    animation: iconEntrance 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s forwards;
+    position: relative;
+  }
+  
+  /* Direct Icon Animations - No wrapper */
+  .icon {
+    display: inline-block;
+    animation: iconFloat 4s ease-in-out infinite, iconPulse 2s ease-in-out infinite alternate, iconRotate 12s linear
+      infinite;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+  }
+  
+  .valueCard:hover .icon {
+    animation: iconBounce 0.8s ease, iconSpin 1s ease, iconGlow 1.5s ease, iconPulseHover 0.5s ease infinite;
+    transform: scale(1.4);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+  }
+  
+  /* Footer Animation */
+  .footer {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInLeft 0.8s ease-out 1.5s forwards;
+  }
+  
+  /* Keyframes */
+  @keyframes cardSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  @keyframes iconEntrance {
+    0% {
+      opacity: 0;
+      transform: scale(0.5) rotate(-180deg);
+    }
+    70% {
+      transform: scale(1.2) rotate(15deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+  
+  @keyframes iconFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  @keyframes iconPulse {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+  }
+  
+  @keyframes iconPulseHover {
+    0%,
+    100% {
+      transform: scale(1.4);
+    }
+    50% {
+      transform: scale(1.45);
+    }
+  }
+  
+  @keyframes iconRotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @keyframes iconBounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-15px);
+    }
+    60% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  @keyframes iconSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(720deg);
+    }
+  }
+  
+  @keyframes iconGlow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.4));
+    }
+    50% {
+      filter: drop-shadow(0 0 25px rgba(59, 130, 246, 0.8));
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 640px) {
+    .valueCard {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      min-height: 280px;
+    }
+  
+    .icon {
+      width: 1.75rem !important;
+      height: 1.75rem !important;
+    }
+  
+    .valueCard:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+  
+    .valueCard:hover .icon {
+      transform: scale(1.2);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .valueCard {
+      padding: 1.25rem;
+      min-height: 260px;
+    }
+  
+    .icon {
+      width: 1.5rem !important;
+      height: 1.5rem !important;
+    }
+  }
+  
+  /* Tablet Responsive */
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .valueCard {
+      padding: 2rem;
+      min-height: 300px;
+    }
+  
+    .icon {
+      width: 2rem !important;
+      height: 2rem !important;
+    }
+  
+    .valueCard:hover .icon {
+      transform: scale(1.3);
+    }
+  }
+  
+  /* Large screens */
+  @media (min-width: 1025px) {
+    .valueCard {
+      min-height: 350px;
+    }
+  
+    .valueCard:hover .icon {
+      transform: scale(1.4);
+    }
+  }
+  
+  /* Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .valueCard,
+    .iconContainer,
+    .icon,
+    .footer {
+      animation: none !important;
+      transition: none !important;
+    }
+  
+    .valueCard {
+      opacity: 1;
+      transform: none;
+    }
+  
+    .iconContainer {
+      opacity: 1;
+      transform: none;
+    }
+  
+    .footer {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  
+  /* Staggered Animation Delays */
+  .valueCard:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .valueCard:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .valueCard:nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  
